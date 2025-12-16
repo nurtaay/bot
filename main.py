@@ -219,5 +219,14 @@ def run():
     app.run_polling(close_loop=False)
 
 
+import threading
+from web import app  # это наш Flask app
+
+def start_bot():
+    run()  # твоя функция, где app.run_polling()
+
 if __name__ == "__main__":
-    run()
+    threading.Thread(target=start_bot, daemon=True).start()
+    # запускаем web-сервер (Render будет держать его как Web Service)
+    app.run(host="0.0.0.0", port=int(os.getenv("PORT", "10000")))
+
